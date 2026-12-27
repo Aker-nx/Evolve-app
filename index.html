@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0c10" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Evolve</title>
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse" id="pulse"></span>
+      <div class="brand-text">
+        <h1 id="selfName">Evolve</h1>
+        <p id="statusLine" class="sub">idle</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-view="chat">Chat</button>
+      <button class="tab" data-view="computer">Computer</button>
+      <button class="tab" data-view="mind">Mind</button>
+      <button class="tab" data-view="log">Log</button>
+      <button class="tab" data-view="setup">Setup</button>
+    </nav>
+  </header>
+
+  <main class="views">
+    <section class="view on" id="view-chat">
+      <div class="thread" id="thread"></div>
+      <div class="composer">
+        <div class="composer-row">
+          <textarea id="input" rows="1" placeholder="Message, or give it a goal…" autocomplete="off"></textarea>
+          <button id="send" class="send" aria-label="Send">↑</button>
+        </div>
+        <p class="hint" id="hint"></p>
+      </div>
+    </section>
+    <section class="view" id="view-computer"></section>
+    <section class="view" id="view-mind"></section>
+    <section class="view" id="view-log"></section>
+    <section class="view" id="view-setup"></section>
+  </main>
+</div>
+<div id="bootError" class="boot-error" hidden></div>
+<script>
+  window.addEventListener('error', function (e) {
+    var el = document.getElementById('bootError');
+    if (!el) return;
+    el.hidden = false;
+    el.textContent = 'Evolve stopped on an error: ' + (e && e.message ? e.message : 'its code did not load');
+  });
+  setTimeout(function () {
+    if (document.documentElement.dataset.ready) return;
+    var el = document.getElementById('bootError');
+    if (el) {
+      el.hidden = false;
+      el.textContent = 'Evolve did not start. Its code has a problem; ask me to fix it.';
+    }
+  }, 4000);
+</script>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>
